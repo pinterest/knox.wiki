@@ -37,7 +37,7 @@ At Pinterest we have knox clients written in many languages, but they all do ess
 
 Example of Go code using knox secret.
 
-```golang
+```go
 // called in main function and passed through
 c := NewFileClient(‘webapp:session_hmac’)
 ...
