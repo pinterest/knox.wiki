@@ -60,22 +60,23 @@ func Verify(knox.Client c, data []byte) error {
 ```
 ## Migrating a hard-coded secret into Knox
 Key migration generally involves 5 steps: 1) Logging into Knox, 2) Creating a key with your secret data, 3) Telling Knox who can access that key, 4) Talking to Knox from your code, and 5) Rotating your key as necessary.
-Logging into Knox
+### Logging into Knox
 Run "knox login" and enter your password on any machine with knox installed (i.e. your devapp). This authenticates you as an employee so you can create and edit keys you have access to.
 ```sh
 devinlundberg@dev-devinlundberg:~$ knox login
 Please enter your password:
 devinlundberg@dev-devinlundberg:~$
-Creating a key with your secret data
-The first step is to create a key. "knox create <keyname>" reads data from stdin and creates a key with that name. The name for your key should follow the format <service>:<descriptive key name>
+### Creating a key with your secret data
 ```
+The first step is to create a key. "knox create <keyname>" reads data from stdin and creates a key with that name. The name for your key should follow the format <service>:<descriptive key name>
+
 ```sh
 # if your key is in a file named "data/super_secure_key_file" you can pipe it in like this. 
 cat data/super_secure_key_file | knox create security_service:demo_using_knox_mac
 # or if your key is a string that isn't in a file.
 printf "SECRETKEY@#*&SDANklaf#sl" | knox create security_service:demo_using_knox_s3_access
 ```
-## Telling Knox who can access that key
+### Telling Knox who can access that key
 By default, the creator and a select group of SRE/security admins are the only ones who can access your key. It is likely that more users and machines will actually need to access the key that you create. You can choose read (-r), write (-w), admin (-a), or none (-n) for the permissions and machine(-M), user(-U), user group(-G), or hostname prefix (-P).
 To add another user who is able to do key rotation (but not able to delete or add other users/machines):
 ```sh
@@ -93,7 +94,7 @@ To remove access from a user, machine, group, machine prefix you previously adde
 ```sh
 knox access -P -n security_service:demo_using_knox_mac webapp-
 ```
-Talking to Knox from your code
+### Talking to Knox from your code
 Now that you have created your key and given access to the right machines and users, you'll need to actually get your key.
 To get the key from the command line you can run:
 ```sh
@@ -140,7 +141,7 @@ If you have a high performance application where executing "knox get" is unaccep
   "hash": "1743d464e7fb0a00733b8cd68c63f3bc663118ba444dd98383f68314efa3aa83"
 }
 ```
-## Key Rotation
+### Key Rotation
 The last thing you should do is rotate your key. Since your key was likely living in github it was exposed all over the place. 
 There are 3 steps for rotation. You should wait a little bit to make sure there are no problems during the process. Problems may occur if you start a subsequent step before your fleet as pulled the latest updates.
 The first step is to add the new version of the key. This will make it an active version, but not the primary version.
