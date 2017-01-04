@@ -135,7 +135,7 @@ The contents of these two files are used in the call to `serveTLS` as the certPE
 Similar to the “Changing the key cryptor to provide confidentiality” section above, you should source the key file from a secure location. Similar methods such as manual copying, an HSM, or KMS should work well for this use case. See the above mentioned section for code samples.
 
 ### Machine and User authentication
-If you use MTLS in production, you should use the correct caCert (or list of caCerts by calling append multiple times). This will take care off machine authentication server side.
+If you use MTLS in production, you should use the correct caCert (or list of caCerts by calling append multiple times). The MTLSAuthProvider will take care off machine authentication server side. This method does not currently verify revocation, but takes care of hostname matching and cert verification leverage Go's stdlib TLS library. To use simply pass in CA certs into `auth.NewMTLSAuthProvider` as below.
 ```go
 certPool := x509.NewCertPool()
 certPool.AppendCertsFromPEM([]byte(caCert))
