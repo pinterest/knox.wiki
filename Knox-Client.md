@@ -59,7 +59,12 @@ func Verify(knox.Client c, data []byte) error {
 }
 ```
 ## Migrating a hard-coded secret into Knox
-Key migration generally involves 5 steps: 1) Logging into Knox, 2) Creating a key with your secret data, 3) Telling Knox who can access that key, 4) Talking to Knox from your code, and 5) Rotating your key as necessary.
+Key migration generally involves 5 steps:
+1. Logging into Knox
+2. Creating a key with your secret data
+3. Telling Knox who can access that key
+4. Talking to Knox from your code
+5. Rotating your key as necessary.
 ### Logging into Knox
 Run "knox login" and enter your password on any machine with knox installed (i.e. your devapp). This authenticates you as an employee so you can create and edit keys you have access to.
 ```sh
